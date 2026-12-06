@@ -20,12 +20,18 @@
     "prettier",
     "tsconfig"
   ],
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
   "engines": {
     "node": ">=26.14.0"
   },
   "devStandards": {
     "packageManager": "pnpm@12.26.0"
   },
+  "prettier": "./prettier/index.mjs",
   "dependencies": {
     "@eslint/js": "10.0.1",
     "@stylistic/eslint-plugin": "6.0.1",
@@ -46,5 +52,10 @@
     "vue-tsc": {
       "optional": true
     }
+  },
+  "devDependencies": {
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3"
   }
 }
