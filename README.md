@@ -79,5 +79,5 @@ ESLint 的外掛（`@eslint/js`、`typescript-eslint`、`eslint-plugin-vue`、`@
 
 ## 版本紀錄
 
-- **v1.1.0**：程式碼風格補上檔名、程式註解的標點、決策的引用寫法、前端的結構與資料、後端（NestJS）與測試的章節；AGENTS.md 補上 `packages/common`、介面風格、資料庫備份與本機開發的規則；vitest 的版本由這裡管理。這個 repo 本身加上 lint 與格式檢查。
+- **v1.1.0**：程式碼風格補上檔名、註解、介面文字與文件的標點、決策的引用寫法、前端的結構與資料、後端（NestJS）與測試的章節；AGENTS.md 補上 `packages/common`、介面風格、資料庫備份與本機開發的規則；vitest 的版本由這裡管理。這個 repo 本身加上 lint 與格式檢查。
 - **v1.0.0**：第一版。
