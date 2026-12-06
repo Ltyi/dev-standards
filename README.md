@@ -1,0 +1,77 @@
+# dev-standards
+
+各專案共用的開發規範：ESLint、Prettier、TypeScript 的設定，以及同步進各專案的文件與設定檔。設定由安裝的套件提供；AGENTS.md 與程式碼風格這類要放在專案裡的檔案，由 `sync` 指令複製進去，`check` 指令檢查有沒有被改。
+
+## 內容
+
+| 路徑 | 用途 |
+| --- | --- |
+| `eslint/index.mjs` | ESLint 的共用設定 `defineStandardConfig` |
+| `prettier/index.mjs` | Prettier 設定，專案在 `package.json` 寫 `"prettier": "dev-standards/prettier"` |
+| `tsconfig/base.json` | tsconfig 的嚴格度：`strict`、`noUncheckedIndexedAccess`、`verbatimModuleSyntax`，編譯目標 ES2023 |
+| `files/` | 同步進專案的檔案，見下表 |
+| `bin/dev-standards.mjs` | `sync` 與 `check` 指令 |
+
+`sync` 寫入的檔案：
+
+| 專案裡的檔案 | 管理的範圍 |
+| --- | --- |
+| `.editorconfig`、`.node-version`、`.vscode/settings.json` | 整份 |
+| `AGENTS.md`、`docs/05-coding-style.md` | `<!-- dev-standards:start -->` 與 `<!-- dev-standards:end -->` 之間；檔案不存在時以整份範本建立 |
+| `.prettierignore`、`.gitattributes` | `# dev-standards:start` 與 `# dev-standards:end` 之間 |
+| 根目錄的 `package.json` | `packageManager`、`engines.node`、`prettier`、五項檢查與排版的指令（`lint`、`format`、`format:check`、`type-check`、`test`、`build`），以及 ESLint、Prettier、TypeScript、vue-tsc 的版本 |
+
+`check` 另外檢查：各套件的 ESLint、Prettier、TypeScript、vue-tsc 版本與這一版相同，沒有會蓋過共用設定的 Prettier 設定檔，以及所有套件都寫確切版本（不用 `^`、`~`）。`pnpm lint` 會一併執行。
+
+## 版本
+
+| 工具 | 版本 |
+| --- | --- |
+| Node | 26.14.0（`.node-version`；`engines` 為 `>=26.14.0`） |
+| pnpm | 12.26.0（寫在 `package.json` 的 `devStandards`，`pnpm pack` 會拿掉 `packageManager` 欄位） |
+| ESLint | 10.16.0 |
+| Prettier | 3.10.2 |
+| TypeScript | 6.0.3（typescript-eslint 8.74 只支援到 6.0，所以還不升 7） |
+| vue-tsc | 3.4.0 |
+
+ESLint 的外掛（`@eslint/js`、`typescript-eslint`、`eslint-plugin-vue`、`@stylistic/eslint-plugin`、`eslint-config-prettier`、`eslint-plugin-prettier`、`globals`）是這個套件的相依套件，專案不必另外安裝。
+
+## 在專案裡使用
+
+1. 安裝：`pnpm add -D -E github:Ltyi/dev-standards#v1.0.0`。
+2. `eslint.config.mjs`：
+
+   ```js
+   import { defineStandardConfig, globals } from 'dev-standards/eslint';
+
+   export default defineStandardConfig(
+     { tsconfigRootDir: import.meta.dirname, ignores: ['**/data/**'] },
+     { files: ['packages/web/src/**'], languageOptions: { globals: globals.browser } }
+   );
+   ```
+
+   專案的設定接在共用設定之後、Prettier 之前，可以覆寫共用的規則，也可以用 `extends`。不在任何 tsconfig 裡的 TypeScript 檔，用 `{ files: [...], extends: [disableTypeChecked] }` 關掉型別檢查。Nuxt 專案先 `await createConfigForNuxt({ features: { standalone: false } })`，把結果接在共用設定之後。
+3. 根目錄的 `tsconfig.base.json` 寫 `"extends": "dev-standards/tsconfig/base.json"`，各套件再延伸它、補上模組設定。Vite 的 Vue 前端要有 `src/env.d.ts` 宣告 `*.vue` 模組。
+4. 在 `AGENTS.md`、`docs/05-coding-style.md`、`.prettierignore`、`.gitattributes` 要放共用段的位置加上標記（新的專案可以不建，`sync` 會以範本建立），刪掉原本的 Prettier 設定檔。
+5. 執行 `pnpm exec dev-standards sync`、`pnpm install`，再跑五項檢查。
+
+## 修改共用規則
+
+不要在專案裡直接改共用段或設定，`check` 會擋下來。
+
+1. 在這裡修改，照下面的規則改 `package.json` 的 `version`，並在最後的版本紀錄寫下改了什麼。
+2. 提交、打 tag（例如 `v1.1.0`）並推送。
+3. 到要升級的專案，把 `package.json` 裡的 tag 改成新的，執行 `pnpm install`、`pnpm exec dev-standards sync`、`pnpm install`，跑五項檢查後提交。各專案可以分開升級，`check` 只對照專案安裝的那一版。
+
+版本號：要改程式才能通過的變更（規則變嚴、工具升大版本）升主版本；不影響既有程式的新規則或檔案升次版本；只改文字升修訂版本。
+
+## 設計上的決定
+
+- **`.vue` 檔關掉 `no-unsafe-*` 與 `no-redundant-type-constituents`**：Vue 單檔元件的型別要靠 vue-tsc 推導，ESLint 用的 TypeScript 看不到，元件、template ref 與以元件推導的型別都會變成 any。做法和官方 `@vue/eslint-config-typescript` 的 `allowComponentTypeUnsafety` 相同。
+- **純 JavaScript 檔不做型別檢查**：它們不在 tsconfig 裡。
+- **以底線開頭的名稱不回報沒用到**：框架規定的參數、解構時要排除的屬性。
+- **Prettier 的 HTML 空白用 `ignore`**：排版時會把文字和元素拆成多行，需要緊貼的文字要用元素包起來，需要的空白寫成 `&#32;`（見程式碼風格）。
+
+## 版本紀錄
+
+- **v1.0.0**：第一版。

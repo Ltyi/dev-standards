@@ -1,0 +1,7 @@
+# dev-standards:start
+pnpm-lock.yaml
+**/dist
+**/coverage
+# Prettier 會補齊 Markdown 表格的空白，中文表格反而難以編輯，所以 Markdown 不經 Prettier。
+**/*.md
+# dev-standards:end

@@ -1,0 +1,50 @@
+{
+  "name": "dev-standards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "共用的開發規範：ESLint、Prettier、TypeScript 設定，以及同步進各專案的文件與設定檔",
+  "type": "module",
+  "exports": {
+    "./eslint": "./eslint/index.mjs",
+    "./prettier": "./prettier/index.mjs",
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dev-standards": "./bin/dev-standards.mjs"
+  },
+  "files": [
+    "bin",
+    "eslint",
+    "files",
+    "prettier",
+    "tsconfig"
+  ],
+  "engines": {
+    "node": ">=26.14.0"
+  },
+  "devStandards": {
+    "packageManager": "pnpm@12.26.0"
+  },
+  "dependencies": {
+    "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "6.0.1",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-prettier": "5.5.7",
+    "eslint-plugin-vue": "10.13.0",
+    "globals": "17.15.0",
+    "typescript-eslint": "8.74.0",
+    "vue-eslint-parser": "10.5.1"
+  },
+  "peerDependencies": {
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.4.0"
+  },
+  "peerDependenciesMeta": {
+    "vue-tsc": {
+      "optional": true
+    }
+  }
+}
