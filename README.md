@@ -21,7 +21,7 @@
 | `.prettierignore`、`.gitattributes` | `# dev-standards:start` 與 `# dev-standards:end` 之間 |
 | 根目錄的 `package.json` | `packageManager`、`engines.node`、`prettier`、五項檢查與排版的指令（`lint`、`format`、`format:check`、`type-check`、`test`、`build`），以及 ESLint、Prettier、TypeScript、vue-tsc 的版本 |
 
-`check` 另外檢查：各套件的 ESLint、Prettier、TypeScript、vue-tsc 版本與這一版相同，沒有會蓋過共用設定的 Prettier 設定檔，以及所有套件都寫確切版本（不用 `^`、`~`）。`pnpm lint` 會一併執行。
+`check` 另外檢查：各套件的 ESLint、Prettier、TypeScript、vue-tsc、vitest 版本與這一版相同，沒有會蓋過共用設定的 Prettier 設定檔，以及所有套件都寫確切版本（不用 `^`、`~`）。`pnpm lint` 會一併執行。
 
 ## 版本
 
@@ -33,6 +33,7 @@
 | Prettier | 3.10.2 |
 | TypeScript | 6.0.3（typescript-eslint 8.74 只支援到 6.0，所以還不升 7） |
 | vue-tsc | 3.4.0 |
+| vitest | 5.1.2（測試一律用 vitest；裝了才檢查版本） |
 
 ESLint 的外掛（`@eslint/js`、`typescript-eslint`、`eslint-plugin-vue`、`@stylistic/eslint-plugin`、`eslint-config-prettier`、`eslint-plugin-prettier`、`globals`）是這個套件的相依套件，專案不必另外安裝。
 
@@ -55,6 +56,10 @@ ESLint 的外掛（`@eslint/js`、`typescript-eslint`、`eslint-plugin-vue`、`@
 4. 在 `AGENTS.md`、`docs/05-coding-style.md`、`.prettierignore`、`.gitattributes` 要放共用段的位置加上標記（新的專案可以不建，`sync` 會以範本建立），刪掉原本的 Prettier 設定檔。
 5. 執行 `pnpm exec dev-standards sync`、`pnpm install`，再跑五項檢查。
 
+## 開發這個 repo
+
+`pnpm install` 之後，`pnpm lint` 用自己的共用設定檢查 `bin`、`eslint`、`prettier` 的程式，`pnpm format:check` 檢查格式。這個 repo 不加 `prepare` 或 `postinstall`，各專案從 git 安裝時才不會被建置政策擋下。
+
 ## 修改共用規則
 
 不要在專案裡直接改共用段或設定，`check` 會擋下來。
@@ -74,4 +79,5 @@ ESLint 的外掛（`@eslint/js`、`typescript-eslint`、`eslint-plugin-vue`、`@
 
 ## 版本紀錄
 
+- **v1.1.0**：程式碼風格補上檔名、程式註解的半形標點、決策的引用寫法、前端的結構與資料、後端（NestJS）與測試的章節；AGENTS.md 補上 `packages/common`、介面風格、資料庫備份與本機開發的規則；vitest 的版本由這裡管理。這個 repo 本身加上 lint 與格式檢查。
 - **v1.0.0**：第一版。

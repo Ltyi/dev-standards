@@ -1,6 +1,6 @@
 {
   "name": "dev-standards",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "共用的開發規範：ESLint、Prettier、TypeScript 設定，以及同步進各專案的文件與設定檔",
   "type": "module",
@@ -46,10 +46,14 @@
     "eslint": "10.16.0",
     "prettier": "3.10.2",
     "typescript": "6.0.3",
-    "vue-tsc": "3.4.0"
+    "vue-tsc": "3.4.0",
+    "vitest": "5.1.2"
   },
   "peerDependenciesMeta": {
     "vue-tsc": {
+      "optional": true
+    },
+    "vitest": {
       "optional": true
     }
   },

@@ -28,6 +28,7 @@ Import 依下列順序分組，只有存在的群組才加標題：
 - 同一個來源同時匯入值與型別時，把型別拆成獨立的 `import type`，放進型別引入群組。
 - 群組之間空一行；群組內的先後不強制，但副作用 import（例如 `reflect-metadata`、全域樣式）要保留它們需要的載入順序。
 - CommonJS 的 `require` 依同樣的規則分組。
+- workspace 套件的名稱是 `@<專案>/<套件>`；`packages/common` 只匯出型別時，一律放在型別引入群組。
 
 分區標題格式：
 
@@ -37,7 +38,9 @@ Import 依下列順序分組，只有存在的群組才加標題：
  * -------------------------------------------------------------------------- */
 ```
 
-- 註解使用繁體中文，補充意圖、限制、ownership 或非直觀行為；避免重述名稱與程式流程。程式碼識別字、指令與錯誤代碼維持原文。註解使用的標點見專案特例。
+- 註解使用繁體中文，補充意圖、限制、ownership 或非直觀行為；避免重述名稱與程式流程。程式碼識別字、指令與錯誤代碼維持原文。
+- 程式註解使用半形標點：逗號、分號、冒號之後空一格，句尾用 `.`，括號前後各空一格，列舉保留「、」，例如 `// 串流轉送, 避免在授權檢查前把 body 讀進記憶體 (決策 D007).`。介面文字、錯誤訊息與 Markdown 文件的標點不在此限，見專案特例。
+- 引用決策寫「決策 D046」，多筆寫「決策 D009、D012」。
 - `/** ... */` 用於需要說明的公開契約與非直觀邏輯，不加 `@param`、`@returns`、`@throws`；`//` 用於局部提示。
 - `TODO`／`FIXME` 寫明原因與完成條件；技術例外在相關程式旁說明。
 
@@ -46,6 +49,7 @@ Import 依下列順序分組，只有存在的群組才加標題：
 - 名稱直接表達用途；acronym 視為一般單字，如 `apiUrl`、`userId`。Boolean／predicate 使用 `is`、`has`、`can`、`should` 等正向名稱。
 - 數值上限、時間長度、重試次數與固定訊息等純量常數使用 `UPPER_SNAKE_CASE`，如 `MAX_PAGE_SIZE`、`SESSION_TTL_MS`；查表物件、陣列與 SQL 片段（`xxxSql`）使用 camelCase。
 - 操作用動詞命名；`onXxx` 留給事件轉接，不因綁定 `@click` 增加單步 wrapper。
+- 檔名：Vue 元件與頁面用 PascalCase（`EntryDrawer.vue`），composable 用 `useXxx.ts`，其餘模組用 camelCase（`searchHighlight.ts`）。NestJS 的 controller、module、service、guard、filter、middleware、interceptor、pipe、decorator 與 dto 以點後綴標示角色，主檔名同樣用 camelCase，例如 `entryEdits.service.ts`、`auth.controller.ts`、`app.module.ts`。測試檔是 `<對象>.test.ts`。framework 規定的檔名（例如 Nuxt 的 `[...path].ts`、各種 `*.config.ts`）優先。
 - 刻意不用的參數、解構時要排除的屬性以底線開頭，例如框架規定的 `_execution`、`const { avatarKey: _key, ...profile } = current`；ESLint 不回報這些名稱。
 - 函式使用 `const` arrow function；framework 約定、class method、declaration signature，以及需要 `this`、generator 或多載的函式除外。
 - `const` 不會提升，**被呼叫的函式要在第一次執行到呼叫之前定義**。特別注意 setup 當下就會執行的回呼，例如 `watch(…, { immediate: true })`、`watchEffect` 與模組層級的初始化。
@@ -91,7 +95,47 @@ Import 依下列順序分組，只有存在的群組才加標題：
   - 同一個元素不要同時掛兩個設定同一屬性的類別，例如 `font-600` 與 `font-400`。生效的是 CSS 產生順序較後的那一個，與 class 的書寫順序無關。依狀態切換時用 `:class` 二選一。
   - 工具類別只從 `.vue` 檔掃描。類別名稱的字串寫在元件裡，不要放在 composable 或其他 `.ts` 檔，否則不會產生對應的 CSS。
   - 重複出現的長串類別，用 `v-for` 產生元素，或在 script 宣告成常數再以 `:class` 套用。需要緊貼文字的行內元素（例如 `<mark>`）也這樣做，避免格式化把內文換行，多出空白。
+  - 區塊與欄位的排版優先用父層的 `grid` 或 `flex` 搭配 `gap`，由容器統一管理子元素的間距；非必要不用 margin 或 `space-*` 堆疊間距。
+  - 靜態的類別放 `class`，執行期的條件放 `:class`；單一 boolean 用 object 寫法，互斥的一組類別才用 ternary 或 computed。
+  - `v-show` 的元素不要放 `grid`、`flex` 這類顯示類別，否則可能蓋過 `display: none`；改成只在顯示時加上。
+  - `:style` 只用於執行期才知道的值，不寫靜態的 style，也不用 `@apply`。
+  - 元件 template 的最外層不放註解：建置後會保留註解，元件變成多個根節點，外層傳入的 class 套不上去。
 - 主題色的名稱、斷點、以名稱使用的間距參數，以及工具類別與元件庫樣式的優先順序，依各專案的技術組合，見專案特例。
+
+## 前端的結構與資料
+
+- 資料夾：只有一個功能使用的程式放 `src/features/<功能>/`，底下依類型分 `components/`（元件）、`composables/`（`useXxx`）、`model/`（不依賴 Vue 的函式、型別、常數與資料轉換，含 DOM 的輔助函式）與 `pages/`（路由對應的頁面），只建立用得到的子資料夾。Nuxt 的檔案式路由頁面仍放 `src/pages/`。
+- 兩個以上功能共用的元件放 `src/components/`，composable 放 `src/composables/`，其他共用模組依用途放在 `src/` 底下的資料夾（例如 `src/utils/`）。應用層的入口與設定（`main.ts`、`App.vue`、路由、主題）留在 `src/`。
+- 功能之間不互相匯入；頁面、layout 與路由可以匯入任何功能。某個功能的檔案第二個功能也要用時，移到共用資料夾。
+- State 放在最窄的 owner；只保存來源，衍生值用 computed，副作用放在 watcher 或操作函式。
+- Props 與巢狀資料維持唯讀，以 emit 請父層變更；元件透過 props 與 emits 表達依賴。
+- 管理狀態的 composable 回傳具名物件，內部狀態預設 readonly，透過 actions 修改。
+- Template 只放呈現與簡單的條件；格式化、多步判斷、HTTP 與狀態轉換移到 script 或 composable。
+- Listener、timer、observer、subscription 與可取消的工作隨 owner 清理；依賴 DOM 的副作用放在 `onMounted` 之後。
+- 非同步結果與確認對話框綁定頁面與帳號的生命週期：換頁、關閉或被新的操作取代後，晚到的結果要丟棄。
+- 輸入、API 回應與 storage 在進入 app 的邊界驗證與正規化，之後依契約使用。
+- 無障礙：載入狀態用 `role="status"`、錯誤用 `role="alert"`，圖示按鈕要有 `aria-label`，表格以 `<caption>` 提供名稱、表頭寫 `scope`。
+- 不為單一功能新增套件；需要時先在決策紀錄寫明理由。
+
+## 後端（NestJS）
+
+- Controller 處理路徑、輸入的解析、狀態碼與 headers，把解析後的具名契約交給 service；service 不接收原始的 request 或 body，也不依賴 Express 的 request 與 response。
+- Module 只組合 controller 與 providers。不依賴 Nest、HTTP 或資料庫的純規則與計算獨立成函式；前後端共用的放 `packages/common`。
+- 資料存取集中在資料層，提供有業務語意的操作；多個寫入要一起成功時，用 transaction 或 batch。並發相關的權限、版本與容量檢查放在寫入的 SQL 裡，不拆成先查再寫。
+- 請求內容在邊界驗證一次：最上層的未知欄位一律拒絕（`400`），之後依契約傳遞。授權檢查先於讀取 body 與資料。
+- 狀態碼的意思固定：`400` 輸入錯誤、`401` 未登入、`403` 沒有權限、`404` 找不到、`409` 版本衝突。回應裡的錯誤代碼保持穩定，前端依代碼判斷；錯誤訊息用繁體中文。
+- 無效的設定與違反的不變式立刻失敗；`catch` 只用於恢復、補充資訊、轉換錯誤或清理。未知錯誤的細節只留在伺服器的 log。
+- 外部請求設逾時，重試有上限、退避與錯誤分類；fire-and-forget 的 Promise 要有 owner 與錯誤去向。
+- Secret 放在 Git 忽略的環境檔或 secret manager；回應與 log 不含 secret、stack、絕對路徑或上游的原始內容。外部網址限制 protocol 與 host，body、陣列、分頁與上游回應都有上限。
+- 已套用的遷移檔一律不改，結構變更寫新的遷移。
+- 產生或匯入資料的命令列工具：以固定種子產生可重現的資料；會寫入資料庫的工具預設只試跑並印出報告，加上 `--apply` 才寫入；結束碼的意義寫在入口的註解。
+
+## 測試
+
+- 測試一律寫成 TypeScript（`<對象>.test.ts`），用 vitest 執行，版本由 dev-standards 管理。測試放在套件的 `test/`，每個套件的測試都在它的 tsconfig 裡，和程式一樣受型別檢查與帶型別的 lint。
+- 整合測試共用的設定（啟動伺服器、套用遷移、準備資料、檢查回應）放在 `test-support/`，測試檔不重寫。
+- 純規則用單元測試，傳輸契約用整合測試，主要流程少量端對端；補足受影響的失敗、競態與不可信的輸入。
+- 測試只用暫存的資料或測試專用的資料庫，不讀寫開發用的資料。
 
 ## 分區順序
 
@@ -108,7 +152,7 @@ Import 依下列順序分組，只有存在的群組才加標題：
 | `pnpm lint` | ESLint，含 JS、TS 與 Vue 的 Prettier 排版與空行；再以 `dev-standards check` 檢查共用檔案、工具版本與版本寫法。不修改檔案 |
 | `pnpm format:check` | Prettier 檢查所有檔案（含 ESLint 不檢查的 JSON、CSS 等），不修改檔案 |
 | `pnpm type-check` | 各套件的型別檢查 |
-| `pnpm test` | 各套件的測試 |
+| `pnpm test` | 各套件的測試（vitest） |
 | `pnpm build` | 各套件的建置 |
 | `pnpm format` | 以 Prettier 改寫格式，執行後檢查 diff |
 | `pnpm exec eslint --fix <路徑>` | 修正可自動修正的 lint 問題，包含 Prettier 排版與缺少的空行 |
