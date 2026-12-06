@@ -50,7 +50,7 @@ const ROOT_SCRIPTS = {
   build: 'pnpm -r run build'
 };
 
-/** 根目錄一定要安裝的開發工具；vue-tsc 只檢查有安裝的套件。 */
+/** 根目錄一定要安裝的開發工具；vue-tsc 與 vitest 只檢查有安裝的套件。 */
 const ROOT_TOOLS = ['eslint', 'prettier', 'typescript'];
 const TOOL_VERSIONS = standards.peerDependencies;
 const PRETTIER_CONFIG = 'dev-standards/prettier';
