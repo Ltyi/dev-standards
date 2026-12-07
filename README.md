@@ -80,6 +80,7 @@ ESLint 的外掛（`@eslint/js`、`typescript-eslint`、`eslint-plugin-vue`、`@
 
 ## 版本紀錄
 
+- **v1.4.0**：AGENTS.md 拿掉「直接在 `main` 上開發與提交，不開分支或 PR」，提交訊息的寫法照留；何時提交、要不要開分支由使用者決定。
 - **v1.3.0**：根目錄的指令加上簡易檢查 `check`（lint、format:check、type-check）與完整檢查 `check:full`（再加上 test、build），`check` 會檢查這兩個指令；完成定義改成每次完成任務跑簡易檢查，推送前與使用者要求時跑完整檢查。共通段與 README 的「所有專案」「各專案」改成指使用 dev-standards 的專案。
 - **v1.2.0**：程式碼風格補上專案特例的順序、介面風格與程式碼風格的分界（數值與外觀寫在介面風格）、前端與後端的新規則，以及只適用於 Cloudflare Workers 專案的一節；AGENTS.md 補上不提其他 repo 的規則，文件表寫明介面風格與程式碼風格的內容。
 - **v1.1.0**：程式碼風格補上檔名、註解、介面文字與文件的標點、決策的引用寫法、前端的結構與資料、後端（NestJS）與測試的章節；AGENTS.md 補上 `packages/common`、介面風格、資料庫備份與本機開發的規則；vitest 的版本由這裡管理。這個 repo 本身加上 lint 與格式檢查。

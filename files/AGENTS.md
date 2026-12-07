@@ -21,7 +21,7 @@
 
 - 每次完成任務都跑簡易檢查 `pnpm check`（`pnpm lint`、`pnpm format:check`、`pnpm type-check`）。推送前與使用者要求時跑完整檢查 `pnpm check:full`（再加上 `pnpm test`、`pnpm build`），推送前一定要通過。指令見程式碼風格的[檢查指令](./docs/05-coding-style.md#檢查指令)。
 - 交付訊息寫明跑的是簡易還是完整檢查；無法執行或未通過的項目寫明原因，不當作通過。檢查不取代針對修改風險的驗證與瀏覽器上的 UI 驗收。
-- 直接在 `main` 上開發與提交，不開分支或 PR。提交訊息使用繁體中文，第一行簡述做了什麼，一個提交一件事；與決策有關時在結尾標出編號，例如「（D012）」。
+- 提交訊息使用繁體中文，第一行簡述做了什麼，一個提交一件事；與決策有關時在結尾標出編號，例如「（D012）」。
 - 本機開發的啟動方式、連接埠與設定見 README 的「本機開發」。
 - Node、pnpm 與開發工具（ESLint、Prettier、TypeScript、vue-tsc、vitest）的版本由 dev-standards 決定。`package.json` 的套件一律寫確切版本，不用 `^`、`~` 這類範圍；`pnpm lint` 會一併檢查。
 
