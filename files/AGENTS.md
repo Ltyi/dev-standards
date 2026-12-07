@@ -3,7 +3,7 @@
 <!-- dev-standards:start -->
 ## 共通規則
 
-這一段由 [dev-standards](https://github.com/Ltyi/dev-standards) 同步，所有專案相同。要修改時回到 dev-standards 修改、發新版，再到各專案升級並執行 `pnpm exec dev-standards sync`，不在專案裡直接改。只屬於本專案的規則寫在後面的專案規則。
+這一段由 [dev-standards](https://github.com/Ltyi/dev-standards) 同步，使用 dev-standards 的專案都相同。要修改時回到 dev-standards 修改、發新版，再到要套用的專案升級並執行 `pnpm exec dev-standards sync`，不在專案裡直接改。只屬於本專案的規則寫在後面的專案規則。
 
 ### 必讀規範
 
@@ -19,7 +19,8 @@
 
 ### 操作與完成定義
 
-- 每一步完成時，`pnpm lint`、`pnpm format:check`、`pnpm type-check`、`pnpm test`、`pnpm build` 五項都要通過，指令見程式碼風格的[檢查指令](./docs/05-coding-style.md#檢查指令)。無法執行或未通過的項目在交付訊息寫明原因，不當作通過；五項檢查不取代針對修改風險的驗證與瀏覽器上的 UI 驗收。
+- 每次完成任務都跑簡易檢查 `pnpm check`（`pnpm lint`、`pnpm format:check`、`pnpm type-check`）。推送前與使用者要求時跑完整檢查 `pnpm check:full`（再加上 `pnpm test`、`pnpm build`），推送前一定要通過。指令見程式碼風格的[檢查指令](./docs/05-coding-style.md#檢查指令)。
+- 交付訊息寫明跑的是簡易還是完整檢查；無法執行或未通過的項目寫明原因，不當作通過。檢查不取代針對修改風險的驗證與瀏覽器上的 UI 驗收。
 - 直接在 `main` 上開發與提交，不開分支或 PR。提交訊息使用繁體中文，第一行簡述做了什麼，一個提交一件事；與決策有關時在結尾標出編號，例如「（D012）」。
 - 本機開發的啟動方式、連接埠與設定見 README 的「本機開發」。
 - Node、pnpm 與開發工具（ESLint、Prettier、TypeScript、vue-tsc、vitest）的版本由 dev-standards 決定。`package.json` 的套件一律寫確切版本，不用 `^`、`~` 這類範圍；`pnpm lint` 會一併檢查。

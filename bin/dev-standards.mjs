@@ -40,14 +40,19 @@ const MARKERS = {
   hash: ['# dev-standards:start', '# dev-standards:end']
 };
 
-/** 根目錄的五項檢查與排版指令。專案特有的前置步驟放在各套件的同名指令或 postinstall。 */
+/**
+ * 根目錄的五項檢查、排版，以及簡易與完整檢查的指令。專案特有的前置步驟放在各套件的同名指令或 postinstall。
+ * check 與 check:full 以 && 串接，前一項失敗就停止。
+ */
 const ROOT_SCRIPTS = {
   lint: 'eslint . && dev-standards check',
   format: 'prettier --write .',
   'format:check': 'prettier --check .',
   'type-check': 'pnpm -r run type-check',
   test: 'pnpm -r run test',
-  build: 'pnpm -r run build'
+  build: 'pnpm -r run build',
+  check: 'pnpm lint && pnpm format:check && pnpm type-check',
+  'check:full': 'pnpm check && pnpm test && pnpm build'
 };
 
 /** 根目錄一定要安裝的開發工具；vue-tsc 與 vitest 只檢查有安裝的套件。 */
@@ -199,7 +204,7 @@ const sync = () => {
     writeJson(path, manifest);
   }
 
-  console.log(`已同步 dev-standards ${standards.version}。執行 pnpm install 後，再跑五項檢查。`);
+  console.log(`已同步 dev-standards ${standards.version}。執行 pnpm install 後，再跑 pnpm check:full。`);
 };
 
 const check = () => {

@@ -1,7 +1,7 @@
 # 程式碼風格
 
 <!-- dev-standards:start -->
-適用於本專案前端、後端與共用套件的排版、命名與 TypeScript 寫法。「[專案特例](#專案特例)」之前的內容由 [dev-standards](https://github.com/Ltyi/dev-standards) 同步，所有專案相同，要修改時回到 dev-standards；只適用於本專案的設定與規則寫在最後的專案特例。
+適用於本專案前端、後端與共用套件的排版、命名與 TypeScript 寫法。「[專案特例](#專案特例)」之前的內容由 [dev-standards](https://github.com/Ltyi/dev-standards) 同步，使用 dev-standards 的專案都相同，要修改時回到 dev-standards；只適用於本專案的設定與規則寫在最後的專案特例。
 
 - 新增或修改的程式碼須符合本規範；不以既有尚未整理的寫法作為依據，也不因此擴大修改未涉及的程式碼。
 - 規則與實際設定檔衝突時，以設定檔為準，並回頭修正本文件。
@@ -177,6 +177,8 @@ Import 依下列順序分組，只有存在的群組才加標題：
 
 | 指令 | 用途 |
 | --- | --- |
+| `pnpm check` | 簡易檢查：依序執行 `pnpm lint`、`pnpm format:check`、`pnpm type-check`，前一項失敗就停止。每次完成任務都跑 |
+| `pnpm check:full` | 完整檢查：`pnpm check` 之後再執行 `pnpm test`、`pnpm build`。推送前與使用者要求時跑 |
 | `pnpm lint` | ESLint，含 JS、TS 與 Vue 的 Prettier 排版與空行；再以 `dev-standards check` 檢查共用檔案、工具版本與版本寫法。不修改檔案 |
 | `pnpm format:check` | Prettier 檢查所有檔案（含 ESLint 不檢查的 JSON、CSS 等），不修改檔案 |
 | `pnpm type-check` | 各套件的型別檢查 |
@@ -186,7 +188,7 @@ Import 依下列順序分組，只有存在的群組才加標題：
 | `pnpm exec eslint --fix <路徑>` | 修正可自動修正的 lint 問題，包含 Prettier 排版與缺少的空行 |
 | `pnpm exec dev-standards sync` | 把安裝的 dev-standards 的共用檔案與 `package.json` 欄位寫進專案，升級 dev-standards 後執行 |
 
-`pnpm dev` 與 `pnpm build` 不執行 lint 與格式檢查。每個開發步驟完成時，上表前五項都要通過（完成定義見 AGENTS.md）；各專案的其他指令見專案特例。
+`pnpm dev` 與 `pnpm build` 不執行 lint 與格式檢查。何時跑簡易與完整檢查見 AGENTS.md 的完成定義；本專案的其他指令見專案特例。
 <!-- dev-standards:end -->
 
 ## 專案特例
