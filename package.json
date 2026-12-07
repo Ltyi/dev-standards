@@ -1,6 +1,6 @@
 {
   "name": "dev-standards",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "共用的開發規範：ESLint、Prettier、TypeScript 設定，以及同步進各專案的文件與設定檔",
   "type": "module",

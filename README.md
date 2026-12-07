@@ -72,6 +72,7 @@ ESLint 的外掛（`@eslint/js`、`typescript-eslint`、`eslint-plugin-vue`、`@
 
 ## 設計上的決定
 
+- **不提使用它的 repo**：這個 repo 的文件、程式與提交訊息不寫使用它的 repo 名稱或數量，共用規則寫出實際的理由。同步進專案的 AGENTS.md 也有同一條，各專案只引用 dev-standards。
 - **`.vue` 檔關掉 `no-unsafe-*` 與 `no-redundant-type-constituents`**：Vue 單檔元件的型別要靠 vue-tsc 推導，ESLint 用的 TypeScript 看不到，元件、template ref 與以元件推導的型別都會變成 any。做法和官方 `@vue/eslint-config-typescript` 的 `allowComponentTypeUnsafety` 相同。
 - **純 JavaScript 檔不做型別檢查**：它們不在 tsconfig 裡。
 - **以底線開頭的名稱不回報沒用到**：框架規定的參數、解構時要排除的屬性。
@@ -79,5 +80,6 @@ ESLint 的外掛（`@eslint/js`、`typescript-eslint`、`eslint-plugin-vue`、`@
 
 ## 版本紀錄
 
+- **v1.2.0**：程式碼風格補上專案特例的順序、介面風格與程式碼風格的分界（數值與外觀寫在介面風格）、前端與後端的新規則，以及只適用於 Cloudflare Workers 專案的一節；AGENTS.md 補上不提其他 repo 的規則，文件表寫明介面風格與程式碼風格的內容。
 - **v1.1.0**：程式碼風格補上檔名、註解、介面文字與文件的標點、決策的引用寫法、前端的結構與資料、後端（NestJS）與測試的章節；AGENTS.md 補上 `packages/common`、介面風格、資料庫備份與本機開發的規則；vitest 的版本由這裡管理。這個 repo 本身加上 lint 與格式檢查。
 - **v1.0.0**：第一版。
