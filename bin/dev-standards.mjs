@@ -204,7 +204,7 @@ const sync = () => {
     writeJson(path, manifest);
   }
 
-  console.log(`已同步 dev-standards ${standards.version}。執行 pnpm install 後，再跑 pnpm check:full。`);
+  console.log(`已同步 dev-standards ${standards.version}。執行 pnpm install 後，再跑 pnpm check。`);
 };
 
 const check = () => {

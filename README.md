@@ -66,7 +66,7 @@ ESLint 的外掛（`@eslint/js`、`typescript-eslint`、`eslint-plugin-vue`、`@
 
 1. 在這裡修改，照下面的規則改 `package.json` 的 `version`，並在最後的版本紀錄寫下改了什麼。
 2. 提交、打 tag（例如 `v1.1.0`）並推送。
-3. 到要升級的專案，把 `package.json` 裡的 tag 改成新的，執行 `pnpm install`、`pnpm exec dev-standards sync`、`pnpm install`，跑 `pnpm check:full` 後提交。使用它的專案可以分開升級，`check` 只對照專案安裝的那一版。
+3. 到要升級的專案，把 `package.json` 裡的 tag 改成新的，執行 `pnpm install`、`pnpm exec dev-standards sync`、`pnpm install`，再跑 `pnpm check`。專案自己的文件有和新規則衝突的內容時一併移除。使用它的專案可以分開升級，`check` 只對照專案安裝的那一版。
 
 版本號：要改程式才能通過的變更（規則變嚴、工具升大版本）升主版本；不影響既有程式的新規則或檔案升次版本；只改文字升修訂版本。
 
@@ -80,6 +80,7 @@ ESLint 的外掛（`@eslint/js`、`typescript-eslint`、`eslint-plugin-vue`、`@
 
 ## 版本紀錄
 
+- **v1.5.0**：AGENTS.md 加上「一律在使用者目前的分支上開發，不主動提交」，以及「不主動跑完整檢查與瀏覽器檢查，可以在交付訊息的最後詢問」；拿掉「檢查不取代針對修改風險的驗證與瀏覽器上的 UI 驗收」。簡易檢查與推送前的完整檢查照舊。
 - **v1.4.0**：AGENTS.md 拿掉「直接在 `main` 上開發與提交，不開分支或 PR」，提交訊息的寫法照留；何時提交、要不要開分支由使用者決定。
 - **v1.3.0**：根目錄的指令加上簡易檢查 `check`（lint、format:check、type-check）與完整檢查 `check:full`（再加上 test、build），`check` 會檢查這兩個指令；完成定義改成每次完成任務跑簡易檢查，推送前與使用者要求時跑完整檢查。共通段與 README 的「所有專案」「各專案」改成指使用 dev-standards 的專案。
 - **v1.2.0**：程式碼風格補上專案特例的順序、介面風格與程式碼風格的分界（數值與外觀寫在介面風格）、前端與後端的新規則，以及只適用於 Cloudflare Workers 專案的一節；AGENTS.md 補上不提其他 repo 的規則，文件表寫明介面風格與程式碼風格的內容。
